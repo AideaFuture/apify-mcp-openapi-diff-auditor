@@ -1,0 +1,26 @@
+[
+  {
+    "actor-start": {
+      "eventTitle": "Actor run start",
+      "eventDescription": "Flat base fee to initialize the zero-browser OpenAPI analysis runtime.",
+      "eventPriceUsd": 0.001,
+      "isPrimaryEvent": false
+    }
+  },
+  {
+    "openapi-spec-audited": {
+      "eventTitle": "OpenAPI / Swagger spec audited",
+      "eventDescription": "Charged once per successfully parsed and audited OpenAPI 3.0/3.1 or Swagger 2.0 specification (14 security, reliability, schema & doc rules). SSRF-blocked or invalid specs are never charged.",
+      "eventPriceUsd": 0.01,
+      "isPrimaryEvent": true
+    }
+  },
+  {
+    "openapi-spec-diffed": {
+      "eventTitle": "OpenAPI breaking-change diff completed",
+      "eventDescription": "Charged once when a baseline specification is provided and breaking-change diff + SemVer recommendation completes successfully.",
+      "eventPriceUsd": 0.01,
+      "isPrimaryEvent": false
+    }
+  }
+]
