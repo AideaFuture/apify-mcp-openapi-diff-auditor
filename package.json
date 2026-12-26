@@ -1,0 +1,31 @@
+{
+  "name": "apify-mcp-openapi-diff-auditor",
+  "version": "1.0.0",
+  "description": "Zero-browser, zero-dependency Apify Actor & MCP tool that audits OpenAPI 3.0/3.1 & Swagger 2.0 specs (JSON/YAML) against 14 security/quality rules and computes breaking-change diffs with SemVer recommendations.",
+  "type": "module",
+  "license": "MIT",
+  "author": "AideaFuture",
+  "main": "src/main.mjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "local": "node src/main.mjs --local",
+    "test": "node --test test/openapi-diff-auditor.test.mjs",
+    "check": "node --check src/ssrf-guard.mjs && node --check src/yaml-json-parser.mjs && node --check src/openapi-auditor.mjs && node --check src/openapi-diff.mjs && node --check src/main.mjs && node --check test/openapi-diff-auditor.test.mjs"
+  },
+  "keywords": [
+    "apify",
+    "mcp",
+    "openapi",
+    "swagger",
+    "api-diff",
+    "breaking-changes",
+    "api-security",
+    "semver",
+    "devops",
+    "zero-dependency",
+    "ai-agent"
+  ]
+}
