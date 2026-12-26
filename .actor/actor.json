@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "apify-mcp-openapi-diff-auditor",
+  "title": "MCP OpenAPI / Swagger Breaking-Change Diff & Security Auditor",
+  "description": "Zero-browser, zero-dependency Apify Actor & MCP tool that fetches public OpenAPI 3.0/3.1 or Swagger 2.0 (JSON/YAML) specs, runs 14 API security/quality/pagination/schema audit checks (0-100 score), and performs breaking-change diffing with SemVer recommendation (major/minor/patch). Built for AI coding agents, CI/CD, and mcp.apify.com.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
