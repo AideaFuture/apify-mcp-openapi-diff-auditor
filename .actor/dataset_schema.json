@@ -1,0 +1,85 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "status": {
+      "type": "string",
+      "description": "Execution status: ok or error."
+    },
+    "source": {
+      "type": "string",
+      "description": "Audited specification source URL or 'inline'."
+    },
+    "specVersion": {
+      "type": "string",
+      "description": "Detected specification version (e.g. openapi 3.1.0, openapi 3.0.3, swagger 2.0)."
+    },
+    "title": {
+      "type": "string",
+      "description": "API info.title."
+    },
+    "apiVersion": {
+      "type": "string",
+      "description": "API info.version."
+    },
+    "qualityScore": {
+      "type": "number",
+      "description": "Deterministic API quality & security score (0 to 100)."
+    },
+    "grade": {
+      "type": "string",
+      "description": "Letter grade derived from qualityScore (A+, A, B, C, D, F)."
+    },
+    "stats": {
+      "type": "object",
+      "description": "Specification counts (endpoints, operations, security schemes, schemas, deprecated count, HTTP methods)."
+    },
+    "findingsSummary": {
+      "type": "object",
+      "description": "Counts of high, medium, low, and total audit findings."
+    },
+    "findings": {
+      "type": "array",
+      "description": "Structured security, reliability, schema, and documentation audit findings."
+    },
+    "diff": {
+      "type": "object",
+      "description": "Optional breaking-change diff against baseline spec (breakingChanges[], nonBreakingChanges[], semverRecommendation)."
+    },
+    "summary": {
+      "type": "string",
+      "description": "Concise single-line audit and diff summary for MCP tool replies."
+    },
+    "tokenOptimizedMarkdown": {
+      "type": "string",
+      "description": "Compact Markdown report optimized for AI coding agents and PR checks."
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "OpenAPI Audit & Diff Overview",
+      "transformation": {
+        "fields": [
+          "title",
+          "apiVersion",
+          "specVersion",
+          "qualityScore",
+          "grade",
+          "findingsSummary",
+          "summary"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": { "label": "API Title", "format": "text" },
+          "apiVersion": { "label": "Version", "format": "text" },
+          "specVersion": { "label": "Spec", "format": "text" },
+          "qualityScore": { "label": "Score", "format": "number" },
+          "grade": { "label": "Grade", "format": "text" },
+          "findingsSummary": { "label": "Findings", "format": "object" },
+          "summary": { "label": "Summary", "format": "text" }
+        }
+      }
+    }
+  }
+}
