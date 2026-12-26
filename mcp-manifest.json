@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "name": "apify-mcp-openapi-diff-auditor",
+  "displayName": "OpenAPI / Swagger Breaking-Change Diff & Security Auditor",
+  "description": "Audit OpenAPI 3.0/3.1 or Swagger 2.0 specs (JSON or YAML, URL or inline) against 14 security, reliability, schema, and pagination rules, and diff against a baseline spec to detect breaking changes and recommend SemVer bumps (major/minor/patch).",
+  "runtime": "apify-actor",
+  "pricing": {
+    "model": "pay-per-event",
+    "events": {
+      "actor-start": 0.001,
+      "openapi-spec-audited": 0.01,
+      "openapi-spec-diffed": 0.01
+    }
+  },
+  "tools": [
+    {
+      "name": "audit_and_diff_openapi",
+      "description": "Fetch or accept OpenAPI 3.0/3.1 or Swagger 2.0 JSON/YAML specifications, run 14 security/quality checks (0-100 score), and optionally diff baseline vs current to report breaking changes and SemVer recommendation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "specUrl": { "type": "string", "description": "Public HTTP/HTTPS URL of the current OpenAPI/Swagger JSON or YAML spec." },
+          "specContent": { "type": "string", "description": "Inline OpenAPI/Swagger JSON or YAML content (overrides specUrl)." },
+          "baselineSpecUrl": { "type": "string", "description": "Optional public HTTP/HTTPS URL of the baseline spec for breaking-change diff." },
+          "baselineSpecContent": { "type": "string", "description": "Optional inline baseline OpenAPI/Swagger JSON or YAML content." },
+          "resolveInternalRefs": { "type": "boolean", "default": true },
+          "maxFindings": { "type": "integer", "default": 40, "minimum": 5, "maximum": 100 },
+          "includeMarkdownSummary": { "type": "boolean", "default": true }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
