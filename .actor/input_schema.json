@@ -1,0 +1,78 @@
+{
+  "title": "MCP OpenAPI Diff & Security Auditor Input",
+  "description": "Audit a public OpenAPI 3.0/3.1 or Swagger 2.0 specification (URL or inline JSON/YAML) against 14 security/quality rules, and optionally diff it against a baseline spec to detect breaking changes and compute a SemVer recommendation.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "specUrl": {
+      "title": "Current Spec URL",
+      "type": "string",
+      "description": "Public HTTP/HTTPS URL of the current OpenAPI 3.0/3.1 or Swagger 2.0 JSON/YAML specification.",
+      "editor": "textfield",
+      "default": "https://petstore3.swagger.io/api/v3/openapi.json",
+      "prefill": "https://petstore3.swagger.io/api/v3/openapi.json"
+    },
+    "specContent": {
+      "title": "Current Spec Inline Content (JSON/YAML)",
+      "type": "string",
+      "description": "Optional raw OpenAPI/Swagger JSON or YAML string. When provided, overrides specUrl (no outbound fetch).",
+      "editor": "textarea"
+    },
+    "baselineSpecUrl": {
+      "title": "Baseline Spec URL (Optional Diff)",
+      "type": "string",
+      "description": "Optional public HTTP/HTTPS URL of the previous OpenAPI/Swagger spec to diff against for breaking changes.",
+      "editor": "textfield"
+    },
+    "baselineSpecContent": {
+      "title": "Baseline Spec Inline Content (JSON/YAML)",
+      "type": "string",
+      "description": "Optional raw baseline OpenAPI/Swagger JSON or YAML string. When provided, overrides baselineSpecUrl.",
+      "editor": "textarea"
+    },
+    "timeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "HTTP fetch timeout per specification URL in milliseconds.",
+      "editor": "number",
+      "minimum": 1000,
+      "maximum": 25000,
+      "default": 10000,
+      "prefill": 10000
+    },
+    "maxSpecBytes": {
+      "title": "Max Spec Bytes",
+      "type": "integer",
+      "description": "Maximum bytes read per OpenAPI/Swagger document before parsing.",
+      "editor": "number",
+      "minimum": 16384,
+      "maximum": 5000000,
+      "default": 2000000,
+      "prefill": 2000000
+    },
+    "resolveInternalRefs": {
+      "title": "Resolve Internal $ref Pointers",
+      "type": "boolean",
+      "description": "Safely inline internal JSON Pointers (#/components/... or #/definitions/...) with cycle detection.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "maxFindings": {
+      "title": "Max Findings / Diff Items Returned",
+      "type": "integer",
+      "description": "Upper limit on audit findings and diff entries included in output to keep LLM context budgets tight.",
+      "editor": "number",
+      "minimum": 5,
+      "maximum": 100,
+      "default": 40,
+      "prefill": 40
+    },
+    "includeMarkdownSummary": {
+      "title": "Include Agent-Ready Markdown Summary",
+      "type": "boolean",
+      "description": "Include a compact tokenOptimizedMarkdown report ready for MCP hosts and PR comments.",
+      "editor": "checkbox",
+      "default": true
+    }
+  }
+}
